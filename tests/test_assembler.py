@@ -24,3 +24,14 @@ class AssemblerTests(unittest.TestCase):
         ]:
             with self.subTest(command=command), self.assertRaises(ValueError):
                 translate(command)
+
+
+class EncodingTests(unittest.TestCase):
+    def test_bytes(self):
+        from src.assembler import assemble
+
+        data = assemble(EXPECTED)
+        expected = bytes.fromhex(
+            "EC 47 00 00 0F 5F 01 00 58 33 00 06 26 B6 02 00"
+        )
+        self.assertEqual(data, expected)

@@ -20,3 +20,12 @@ FORMATS = {
     "ROL": (ROL, ((5, 3), (8, 23))),
 }
 BY_OPCODE = {code: fields for code, fields in FORMATS.values()}
+
+
+def encode_word(command):
+    """Упаковать поля команды в одно 32-битное слово."""
+    code, *args = command
+    word = code
+    for value, (shift, _) in zip(args, BY_OPCODE[code]):
+        word |= value << shift
+    return word

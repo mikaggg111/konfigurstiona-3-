@@ -4,7 +4,7 @@ import argparse
 import json
 from pathlib import Path
 
-from src.isa import FORMATS
+from src.isa import FORMATS, WORD_BYTES, encode_word
 
 
 def translate(command):
@@ -39,22 +39,43 @@ def show_fields(program):
         print(", ".join(f"{key}={value}" for key, value in fields))
 
 
+def assemble(program):
+    """Преобразовать слова в последовательность байтов little-endian."""
+    return b"".join(
+        encode_word(command).to_bytes(WORD_BYTES, "little")
+        for command in program
+    )
+
+
+def show_bytes(data):
+    """Вывести байты каждой команды в формате методички."""
+    for offset in range(0, len(data), WORD_BYTES):
+        chunk = data[offset:offset + WORD_BYTES]
+        print(", ".join(f"0x{byte:02X}" for byte in chunk))
+
+
 def parse_args(argv=None):
     """Получить пути к файлам и режим тестирования."""
     parser = argparse.ArgumentParser(description="Ассемблер УВМ")
     parser.add_argument("-i", "--input", required=True)
     parser.add_argument("-o", "--output", required=True)
     parser.add_argument("-t", "--test", action="store_true")
+    parser.add_argument("--fields", action="store_true")
     return parser.parse_args(argv)
 
 
 def main(argv=None):
-    """Запустить трансляцию и показать поля в режиме тестирования."""
+    """Собрать бинарный файл и вывести запрошенные данные."""
     args = parse_args(argv)
     try:
         program = parse_program(args.input)
-        if args.test:
+        if args.fields:
             show_fields(program)
+        data = assemble(program)
+        Path(args.output).write_bytes(data)
+        print(f"Число ассемблированных команд: {len(program)}")
+        if args.test:
+            show_bytes(data)
     except (OSError, ValueError) as error:
         raise SystemExit(f"Ошибка: {error}") from error
 
