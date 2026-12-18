@@ -1,0 +1,16 @@
+[
+  {"op": "LOAD", "args": [6, 100]},
+  {"op": "LOAD", "args": [7, 110]},
+  {"op": "LOAD", "args": [0, 10]},
+  {"op": "WRITE", "args": [0, 0, 6]},
+  {"op": "LOAD", "args": [0, 20]},
+  {"op": "WRITE", "args": [0, 1, 6]},
+  {"op": "LOAD", "args": [0, 30]},
+  {"op": "WRITE", "args": [0, 2, 6]},
+  {"op": "READ", "args": [0, 100]},
+  {"op": "WRITE", "args": [0, 0, 7]},
+  {"op": "READ", "args": [0, 101]},
+  {"op": "WRITE", "args": [0, 1, 7]},
+  {"op": "READ", "args": [0, 102]},
+  {"op": "WRITE", "args": [0, 2, 7]}
+]

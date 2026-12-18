@@ -29,3 +29,14 @@ def encode_word(command):
     for value, (shift, _) in zip(args, BY_OPCODE[code]):
         word |= value << shift
     return word
+
+
+def decode_word(word):
+    """Извлечь код операции и поля из машинного слова."""
+    code = word & ((1 << OPCODE_BITS) - 1)
+    if code not in BY_OPCODE:
+        raise ValueError(f"Неизвестный код операции: {code}")
+    fields = BY_OPCODE[code]
+    args = [(word >> shift) & ((1 << size) - 1)
+            for shift, size in fields]
+    return (code, *args)
