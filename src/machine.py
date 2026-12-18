@@ -1,7 +1,8 @@
 """Модель УВМ с общей памятью команд и данных."""
 
+from src.alu import rotate_left
 from src.isa import (
-    LOAD, READ, WRITE, WORD_BYTES, WORD_MASK, REGISTER_COUNT,
+    LOAD, READ, WRITE, ROL, WORD_BYTES, WORD_MASK, REGISTER_COUNT,
     MEMORY_SIZE, decode_word,
 )
 
@@ -42,6 +43,8 @@ class Machine:
         elif code == WRITE:
             d, = rest
             self.write(self.reg[d] + c, self.reg[b])
+        elif code == ROL:
+            self.reg[b] = rotate_left(self.reg[b], self.read(c))
         else:
             raise ValueError(f"Команда не реализована: {code}")
 
